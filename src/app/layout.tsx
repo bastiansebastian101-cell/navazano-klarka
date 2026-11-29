@@ -6,6 +6,7 @@ import { LanguageProvider } from '@/contexts/LanguageContext';
 import { CartProvider } from '@/contexts/CartContext';
 import { SELLER } from '@/lib/seller';
 import { GoogleAdsTag } from '@/components/analytics/GoogleAdsTag';
+import { ClarityTag } from '@/components/analytics/ClarityTag';
 
 const inter = Inter({
   subsets: ['latin', 'latin-ext'],
@@ -89,6 +90,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </body>
       {gaId && <GoogleAnalytics gaId={gaId} />}
       <GoogleAdsTag />
+      <ClarityTag />
     </html>
   );
 }

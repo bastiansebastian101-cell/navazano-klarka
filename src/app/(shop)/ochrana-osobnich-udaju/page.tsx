@@ -49,7 +49,7 @@ export default function PrivacyPage() {
           odpovědí na {mail}.
         </li>
         <li>
-          <strong>Měření návštěvnosti</strong> — anonymizované údaje o používání webu (Google Analytics), abychom web
+          <strong>Měření návštěvnosti</strong> — anonymizované údaje o používání webu (Google Analytics, Microsoft Clarity), abychom web
           zlepšovali.
         </li>
       </ul>
@@ -62,6 +62,7 @@ export default function PrivacyPage() {
         <li>Resend (Plus Five Five, Inc.) — odesílání e-mailů</li>
         <li>ComGate Payments, a.s. nebo GOPAY s.r.o. — online platby kartou, Google Pay, Apple Pay a bankovním převodem (pokud tuto platbu zvolíte)</li>
         <li>Google Ireland Ltd. — Google Analytics</li>
+        <li>Microsoft Ireland Operations Ltd. — Microsoft Clarity (anonymní mapy kliknutí a záznamy pohybu na webu, bez zadaných osobních údajů)</li>
       </ul>
       <p>
         Někteří zpracovatelé sídlí v USA; předávání probíhá na základě rámce EU–USA pro ochranu osobních údajů (Data
@@ -91,7 +92,7 @@ export default function PrivacyPage() {
       <H2>6. Cookies</H2>
       <p>
         Web používá nezbytné cookies (přihlášení k účtu, košík je uložen ve vašem prohlížeči) a cookies Google Analytics
-        pro měření návštěvnosti. Cookies můžete kdykoli smazat nebo zablokovat v nastavení prohlížeče.
+        a Microsoft Clarity pro měření návštěvnosti a zlepšování webu. Cookies můžete kdykoli smazat nebo zablokovat v nastavení prohlížeče.
       </p>
     </LegalPage>
   );
