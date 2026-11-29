@@ -282,6 +282,8 @@ export const en: Translations = {
   },
   footer: {
     rights: 'All rights reserved.',
+    areasTitle: 'Where we deliver',
+    areasText: 'Fast delivery of fresh bouquets across České Budějovice and the surrounding area:',
     deliveryArea: 'We currently deliver only to České Budějovice and the surrounding area (postal codes 370–373).',
     operator: 'Operator',
     notVatPayer: 'not a VAT payer',

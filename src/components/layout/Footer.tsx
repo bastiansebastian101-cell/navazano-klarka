@@ -2,11 +2,32 @@
 
 import { useLanguage } from '@/contexts/LanguageContext';
 
+// Delivery areas — shown in the footer so customers (and search engines) see where we deliver.
+const CITY_DISTRICTS = ['Suché Vrbné', 'Čtyři Dvory', 'Máj', 'Vltava', 'Rožnov', 'Nemanice', 'Mladé'];
+const NEARBY_TOWNS = [
+  'Hluboká nad Vltavou',
+  'Rudolfov',
+  'Litvínovice',
+  'Srubec',
+  'Boršov nad Vltavou',
+  'Hrdějovice',
+  'Dobrá Voda u Českých Budějovic',
+  'Zliv',
+];
+
 export function Footer() {
   const { t } = useLanguage();
 
   return (
     <footer className="border-t border-ink-lighter/20 bg-cream mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 text-center sm:text-left">
+        <h3 className="font-display text-base text-ink">{t.footer.areasTitle}</h3>
+        <p className="mt-1 text-sm text-ink-light">{t.footer.areasText}</p>
+        <p className="mt-2 text-sm text-ink-light leading-relaxed">
+          <strong className="font-medium text-ink">České Budějovice</strong> ({CITY_DISTRICTS.join(', ')}) ·{' '}
+          {NEARBY_TOWNS.join(' · ')}
+        </p>
+      </div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <span className="font-display text-lg text-brand">Navázáno by Klára</span>
         <div className="flex items-center gap-4">

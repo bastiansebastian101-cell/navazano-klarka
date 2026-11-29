@@ -280,6 +280,8 @@ export const cs = {
   },
   footer: {
     rights: 'Všechna práva vyhrazena.',
+    areasTitle: 'Kam doručujeme',
+    areasText: 'Rychlý rozvoz čerstvých kytic po Českých Budějovicích a okolí:',
     deliveryArea: 'Doručujeme pouze do Českých Budějovic a blízkého okolí (PSČ 370–373).',
     operator: 'Provozovatel',
     notVatPayer: 'není plátce DPH',
