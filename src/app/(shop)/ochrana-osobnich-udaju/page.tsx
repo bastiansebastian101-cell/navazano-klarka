@@ -5,6 +5,7 @@ import { SELLER, SELLER_ADDRESS } from '@/lib/seller';
 export const metadata: Metadata = {
   title: 'Ochrana osobních údajů — Navázáno by Klára',
   description: 'Jak e-shop navazano.cz zpracovává osobní údaje zákazníků (GDPR).',
+  alternates: { canonical: '/ochrana-osobnich-udaju' },
 };
 
 const UPDATED = '15. 11. 2026';

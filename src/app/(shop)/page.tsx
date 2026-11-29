@@ -1,9 +1,15 @@
+import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
 import { Hero } from '@/components/shop/Hero';
 import { FeaturedSection } from '@/components/shop/FeaturedSection';
 import { ReviewsMarquee } from '@/components/shop/ReviewsMarquee';
 import { HomeSeo } from '@/components/shop/HomeSeo';
 import { cs } from '@/translations/cs';
+
+// Only the homepage points to the root URL — each page sets its own canonical.
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
 
 // FAQ as structured data, so Google can show the questions directly in search results.
 const faqJsonLd = {

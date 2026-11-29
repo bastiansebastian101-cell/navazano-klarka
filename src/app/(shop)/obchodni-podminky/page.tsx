@@ -7,6 +7,7 @@ import { ORDER_CUTOFF_HOUR } from '@/lib/delivery';
 export const metadata: Metadata = {
   title: 'Obchodní podmínky — Navázáno by Klára',
   description: 'Obchodní podmínky e-shopu navazano.cz — objednávka, platba, doručení, odstoupení od smlouvy a reklamace.',
+  alternates: { canonical: '/obchodni-podminky' },
 };
 
 const UPDATED = '15. 11. 2026';

@@ -20,8 +20,8 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
-const TITLE = 'Květinářství České Budějovice — Navázáno by Klára | Ručně vázané kytice';
-const DESCRIPTION = 'Ručně vázané kytice a květinové dárky s rozvozem po Českých Budějovicích a okolí. Objednejte online, doručíme až k vám domů.';
+const TITLE = 'Rozvoz květin České Budějovice | Květinářství Navázáno by Klára';
+const DESCRIPTION = 'Rozvoz květin po Českých Budějovicích a okolí — ručně vázané kytice z čerstvých květin a květinové dárky. Objednejte online, doručíme až k vám domů.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://navazano.cz'),
