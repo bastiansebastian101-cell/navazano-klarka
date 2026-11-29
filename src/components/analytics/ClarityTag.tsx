@@ -2,9 +2,11 @@ import Script from 'next/script';
 
 // Microsoft Clarity — heatmaps, scroll depth and session recordings
 // (see where visitors click, how far they scroll and where they leave).
-// Off until NEXT_PUBLIC_CLARITY_ID (the Clarity project ID) is set in Vercel.
+// Project ID is public (it's in the page source anyway); NEXT_PUBLIC_CLARITY_ID in Vercel overrides it.
+const CLARITY_PROJECT_ID = 'zl6x3zmlqo';
+
 export function ClarityTag() {
-  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID;
+  const clarityId = process.env.NEXT_PUBLIC_CLARITY_ID || CLARITY_PROJECT_ID;
   if (!clarityId || !/^[a-z0-9]+$/i.test(clarityId)) return null;
 
   return (
