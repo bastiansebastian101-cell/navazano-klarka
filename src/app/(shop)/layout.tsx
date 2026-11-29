@@ -4,6 +4,7 @@ import { Popups } from '@/components/shop/Popups';
 import { DeliveryCountdownBar } from '@/components/shop/DeliveryCountdownBar';
 import { PromoBar } from '@/components/shop/PromoBar';
 import { ChatWidget } from '@/components/shop/ChatWidget';
+import { PartnerCodeCatcher } from '@/components/shop/PartnerCodeCatcher';
 
 export default function ShopLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -15,6 +16,7 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
       <Footer />
       <Popups />
       <ChatWidget />
+      <PartnerCodeCatcher />
     </div>
   );
 }

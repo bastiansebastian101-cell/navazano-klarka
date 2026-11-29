@@ -76,6 +76,11 @@ model Coupon {
   active          Boolean   @default(true)
   expiresAt       DateTime?
   createdAt       DateTime  @default(now())
+  // Affiliate partner program: set on partner codes only (null = ordinary coupon).
+  partnerName       String?
+  partnerContact    String?
+  commissionPercent Int? // partner earns this % of delivered orders' total
+  commissionPaidCzk Int     @default(0) // haléře already paid out to the partner
 
   orders Order[]
 }

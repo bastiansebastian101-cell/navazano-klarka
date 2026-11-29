@@ -46,6 +46,12 @@ export function AdminNav() {
             {t.admin.coupons}
           </Link>
           <Link
+            href="/admin/partneri"
+            className={`text-sm font-medium ${pathname.startsWith('/admin/partneri') ? 'text-brand' : 'text-ink hover:text-brand'}`}
+          >
+            {t.admin.partners}
+          </Link>
+          <Link
             href="/admin/napady"
             className={`text-sm font-medium ${pathname.startsWith('/admin/napady') ? 'text-brand' : 'text-ink hover:text-brand'}`}
           >

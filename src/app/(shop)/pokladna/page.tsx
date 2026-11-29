@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useEffect } from 'react';
+import { useState, useMemo, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
@@ -8,6 +8,7 @@ import { useCart } from '@/contexts/CartContext';
 import { formatCzk } from '@/lib/format';
 import { DELIVERY_WINDOWS, earliestDeliveryDate, type DeliveryWindow } from '@/lib/delivery';
 import type { ActivePromo } from '@/lib/promoBanner';
+import { readPartnerCode } from '@/components/shop/PartnerCodeCatcher';
 
 // Calendar date as YYYY-MM-DD (not via toISOString, which shifts to UTC and
 // shows the previous day for Czech visitors).
@@ -117,6 +118,16 @@ export default function CheckoutPage() {
       setApplyingCoupon(false);
     }
   };
+
+  // A partner link (?kod=...) was used earlier - apply that code once the cart has loaded.
+  const partnerCodeTried = useRef(false);
+  useEffect(() => {
+    if (partnerCodeTried.current || totalCzk <= 0 || appliedCoupon) return;
+    partnerCodeTried.current = true;
+    const code = readPartnerCode();
+    if (code) handleApplyCoupon(code);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [totalCzk]);
 
   const handleRemoveCoupon = () => {
     setAppliedCoupon(null);
