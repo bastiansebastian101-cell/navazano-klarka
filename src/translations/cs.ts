@@ -15,10 +15,11 @@ export const cs = {
     freeDelivery: 'Doprava zdarma',
     cashOnDelivery: 'Platba při převzetí',
     featured: 'Oblíbené kytice',
-    seoTitle: 'Květinářství Navázáno v Českých Budějovicích',
+    seoTitle: 'Květinářství České Budějovice — online květinářství s rozvozem',
     seoParagraphs: [
-      'Jsme malé květinářství v Českých Budějovicích. Každou kytici vážeme ručně z čerstvých květin — od jemných kytic na narozeniny přes květiny k výročí až po kytice s čokoládou nebo samostatné růže.',
-      'Květiny doručujeme osobně a zdarma po Českých Budějovicích a blízkém okolí (PSČ 370–373). Objednáte-li do 15:00, kytici přivezeme už zítra ve zvoleném časovém okně. Nevybrali jste si? Napište nám a uvážeme vám kytici na míru.',
+      'Navázáno je malé online květinářství v Českých Budějovicích. Každou kytici vážeme ručně z čerstvých květin — od jemných kytic na narozeniny přes květiny k výročí až po kytice s čokoládou nebo samostatné růže. Hledáte květiny nebo kytici v Českých Budějovicích? Vyberte si v katalogu a objednejte online.',
+      'Rozvoz a donáška květin po Českých Budějovicích a blízkém okolí (PSČ 370–373) je zdarma — kytici předáme osobně. Objednáte-li do 15:00, přivezeme ji už zítra ve zvoleném časovém okně. Nevybrali jste si? Napište nám a uvážeme vám kytici na míru.',
+      'Ke svátkům připravujeme sezónní kytice — například vánoční kytice z rudých růží a bílých lilií. Vánoční květiny jsou na předobjednávku, vážeme je 3 dny předem.',
     ],
     seoCta: 'Prohlédnout kytice a květiny',
     faqTitle: 'Časté dotazy',
@@ -34,6 +35,10 @@ export const cs = {
       {
         q: 'Jak mohu zaplatit?',
         a: 'Bankovním převodem (s QR kódem) nebo hotově při převzetí kytice.',
+      },
+      {
+        q: 'Máte vánoční kytice?',
+        a: 'Ano. Vánoční kytice (například z rudých růží a bílých lilií) jsou na předobjednávku — připravujeme je 3 dny předem a doručíme je po Českých Budějovicích a okolí. Najdete je v katalogu.',
       },
       {
         q: 'Uvážete mi kytici na míru?',

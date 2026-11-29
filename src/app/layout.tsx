@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://navazano.cz'),
   title: TITLE,
   description: DESCRIPTION,
-  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, květinový dárek',
+  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, donáška květin, online květinářství, vánoční kytice, vánoční květiny, květinový dárek',
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

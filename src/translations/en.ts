@@ -17,10 +17,11 @@ export const en: Translations = {
     freeDelivery: 'Free delivery',
     cashOnDelivery: 'Cash on delivery',
     featured: 'Featured bouquets',
-    seoTitle: 'Navázáno — florist in České Budějovice',
+    seoTitle: 'Florist in České Budějovice — online flower shop with delivery',
     seoParagraphs: [
-      'We are a small florist in České Budějovice. Every bouquet is hand-tied from fresh flowers — from delicate birthday bouquets and anniversary flowers to bouquets with chocolates or single roses.',
-      'We deliver flowers personally and free of charge across České Budějovice and the surrounding area (postal codes 370–373). Order by 3 pm and we deliver tomorrow in the time window you choose. Nothing quite right? Tell us and we will tie a custom bouquet for you.',
+      'Navázáno is a small online florist in České Budějovice. Every bouquet is hand-tied from fresh flowers — from delicate birthday bouquets and anniversary flowers to bouquets with chocolates or single roses. Looking for flowers or a bouquet in České Budějovice? Pick one in the catalog and order online.',
+      'Flower delivery across České Budějovice and the surrounding area (postal codes 370–373) is free — we hand the bouquet over personally. Order by 3 pm and we deliver tomorrow in the time window you choose. Nothing quite right? Tell us and we will tie a custom bouquet for you.',
+      'For the holidays we prepare seasonal bouquets — for example Christmas bouquets of red roses and white lilies. Christmas flowers are pre-order only; we tie them 3 days in advance.',
     ],
     seoCta: 'Browse bouquets and flowers',
     faqTitle: 'Frequently asked questions',
@@ -36,6 +37,10 @@ export const en: Translations = {
       {
         q: 'How can I pay?',
         a: 'By bank transfer (with a QR code) or in cash on delivery.',
+      },
+      {
+        q: 'Do you have Christmas bouquets?',
+        a: 'Yes. Christmas bouquets (for example red roses with white lilies) are pre-order only — we prepare them 3 days in advance and deliver across České Budějovice and the surrounding area. You will find them in the catalog.',
       },
       {
         q: 'Can you make a custom bouquet?',
