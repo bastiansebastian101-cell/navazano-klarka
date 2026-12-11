@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { Hero } from '@/components/shop/Hero';
 import { FeaturedSection } from '@/components/shop/FeaturedSection';
 import { ReviewsMarquee } from '@/components/shop/ReviewsMarquee';
+import { publicName } from '@/lib/publicName';
 import { HomeSeo } from '@/components/shop/HomeSeo';
 import { cs } from '@/translations/cs';
 
@@ -32,14 +33,19 @@ export default async function HomePage() {
       take: 12,
       include: { variants: { where: { active: true }, orderBy: { sortOrder: 'asc' } } },
     }),
-    prisma.review.findMany({ orderBy: { createdAt: 'desc' }, take: 20 }),
+    prisma.review.findMany({
+      orderBy: { createdAt: 'desc' },
+      take: 20,
+      select: { id: true, rating: true, comment: true, customerName: true },
+    }),
   ]);
 
   return (
     <div>
       <Hero />
       {featured.length > 0 && <FeaturedSection products={featured} />}
-      <ReviewsMarquee reviews={reviews} />
+      {/* only first name + last-name initial leave the server; full names stay in the admin */}
+      <ReviewsMarquee reviews={reviews.map((r) => ({ ...r, customerName: publicName(r.customerName) }))} />
       <HomeSeo />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
     </div>

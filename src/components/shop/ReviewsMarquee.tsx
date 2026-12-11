@@ -1,7 +1,8 @@
 'use client';
 
-import type { Review } from '@prisma/client';
 import { useLanguage } from '@/contexts/LanguageContext';
+
+type Review = { id: string; rating: number; comment: string; customerName: string };
 
 function ReviewCard({ review }: { review: Review }) {
   return (
