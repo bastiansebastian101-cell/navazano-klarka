@@ -5,6 +5,11 @@ export type DeliveryWindow = (typeof DELIVERY_WINDOWS)[number];
 // after it, the earliest slot pushes out one more day.
 export const ORDER_CUTOFF_HOUR = 15;
 
+// Same-day delivery ("doručení ještě dnes"): orders placed before this hour (Czech time)
+// can be delivered the same day, in the afternoon window only. Not for pre-order items.
+export const SAME_DAY_CUTOFF_HOUR = 12;
+export const SAME_DAY_WINDOW: DeliveryWindow = '15-18';
+
 // The shop works on Czech time, whatever timezone the server (UTC on Vercel)
 // or the visitor's device is in.
 export const SHOP_TIME_ZONE = 'Europe/Prague';
@@ -33,6 +38,7 @@ function startOfDay(d: Date): Date {
 // products such as Christmas bouquets); 0 = normal next-day delivery.
 export function earliestDeliveryDate(now: Date = new Date(), prepDays: number = 0): Date {
   const { year, month, day, hour } = pragueParts(now);
+  if (prepDays === 0 && hour < SAME_DAY_CUTOFF_HOUR) return new Date(year, month, day);
   const daysAhead = Math.max(1, prepDays) + (hour < ORDER_CUTOFF_HOUR ? 0 : 1);
   return new Date(year, month, day + daysAhead);
 }
@@ -40,6 +46,17 @@ export function earliestDeliveryDate(now: Date = new Date(), prepDays: number = 
 // Re-validated server-side on every order — never trust a client-picked date.
 export function isDeliveryDateValid(deliveryDate: Date, now: Date = new Date(), prepDays: number = 0): boolean {
   return startOfDay(deliveryDate).getTime() >= earliestDeliveryDate(now, prepDays).getTime();
+}
+
+/** True when the delivery date is today (Czech time). */
+export function isSameDayDelivery(deliveryDate: Date, now: Date = new Date()): boolean {
+  const { year, month, day } = pragueParts(now);
+  return startOfDay(deliveryDate).getTime() === new Date(year, month, day).getTime();
+}
+
+/** Time windows a customer may pick for a date: same-day orders get the afternoon window only. */
+export function windowsForDate(deliveryDate: Date, now: Date = new Date()): readonly DeliveryWindow[] {
+  return isSameDayDelivery(deliveryDate, now) ? [SAME_DAY_WINDOW] : DELIVERY_WINDOWS;
 }
 
 export function isDeliveryWindowValid(window: string): window is DeliveryWindow {

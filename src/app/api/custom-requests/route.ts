@@ -29,7 +29,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: 'invalid_input' }, { status: 400 });
   }
 
-  if (!isDeliveryDateValid(deliveryDate)) {
+  if (!isDeliveryDateValid(deliveryDate, new Date(), 1)) {
     return NextResponse.json({ error: 'invalid_delivery_date' }, { status: 400 });
   }
 
