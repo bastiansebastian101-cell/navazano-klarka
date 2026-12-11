@@ -20,14 +20,14 @@ const playfair = Playfair_Display({
   display: 'swap',
 });
 
-const TITLE = 'Rozvoz květin České Budějovice | Květinářství Navázáno by Klára';
-const DESCRIPTION = 'Rozvoz květin po Českých Budějovicích a okolí — ručně vázané kytice z čerstvých květin a květinové dárky. Objednejte online, doručíme až k vám domů.';
+const TITLE = 'Rozvoz květin České Budějovice ZDARMA | Kytice růží | Navázáno by Klára';
+const DESCRIPTION = 'Rozvoz květin po Českých Budějovicích ZDARMA — kytice růží, kytice k narozeninám i k výročí, ručně vázané z čerstvých květin. Objednejte do 15:00, doručíme zítra.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://navazano.cz'),
   title: TITLE,
   description: DESCRIPTION,
-  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, donáška květin, online květinářství, vánoční kytice, vánoční květiny, květinový dárek',
+  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, rozvoz květin zdarma, kytice růží, rozvoz růží České Budějovice, kytice k narozeninám, květiny k výročí, donáška květin, online květinářství, vánoční kytice, vánoční květiny, květinový dárek',
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -91,6 +91,15 @@ const localBusinessJsonLd = {
     ].map((name) => ({ '@type': 'City', name })),
   ],
   priceRange: '$$',
+  // what the shop sells, so Google can match searches like "kytice růží České Budějovice"
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Kytice a květiny s rozvozem zdarma po Českých Budějovicích',
+    itemListElement: ['Kytice růží', 'Kytice k narozeninám', 'Kytice k výročí', 'Vánoční kytice', 'Kytice na míru'].map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: `${name} s rozvozem České Budějovice` },
+    })),
+  },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
