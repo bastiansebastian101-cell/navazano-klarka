@@ -27,7 +27,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://navazano.cz'),
   title: TITLE,
   description: DESCRIPTION,
-  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, rozvoz květin zdarma, kytice růží, rozvoz růží České Budějovice, kytice k narozeninám, květiny k výročí, donáška květin, online květinářství, vánoční kytice, vánoční květiny, květinový dárek',
+  keywords: 'květiny České Budějovice, květinářství České Budějovice, kytice České Budějovice, rozvoz květin České Budějovice, rozvoz květin zdarma, kytice růží, rozvoz růží České Budějovice, kytice k narozeninám, květiny k výročí, smuteční kytice České Budějovice, pohřební věnce, donáška květin, online květinářství, vánoční kytice, vánoční květiny, květinový dárek',
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,
@@ -95,7 +95,7 @@ const localBusinessJsonLd = {
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
     name: 'Kytice a květiny s rozvozem zdarma po Českých Budějovicích',
-    itemListElement: ['Kytice růží', 'Kytice k narozeninám', 'Kytice k výročí', 'Vánoční kytice', 'Kytice na míru'].map((name) => ({
+    itemListElement: ['Kytice růží', 'Kytice k narozeninám', 'Kytice k výročí', 'Vánoční kytice', 'Smuteční kytice', 'Pohřební věnce', 'Kytice na míru'].map((name) => ({
       '@type': 'Offer',
       itemOffered: { '@type': 'Service', name: `${name} s rozvozem České Budějovice` },
     })),

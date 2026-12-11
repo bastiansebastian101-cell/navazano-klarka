@@ -6,7 +6,7 @@ export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'Katalog kytic a květin — rozvoz po Českých Budějovicích | Navázáno by Klára',
-  description: 'Kytice růží, kytice k narozeninám a k výročí i květinové dárky z květinářství Navázáno v Českých Budějovicích. Rozvoz zdarma — objednejte online.',
+  description: 'Kytice růží, kytice k narozeninám a k výročí, smuteční kytice i květinové dárky z květinářství Navázáno v Českých Budějovicích. Rozvoz zdarma — objednejte online.',
   alternates: { canonical: '/katalog' },
 };
 
