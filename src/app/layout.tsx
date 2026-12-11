@@ -68,6 +68,27 @@ const localBusinessJsonLd = {
   areaServed: [
     { '@type': 'City', name: 'České Budějovice' },
     { '@type': 'AdministrativeArea', name: 'Českobudějovicko (PSČ 370–373)' },
+    // nearby towns and villages inside the delivery area (PSČ 370–373), so local searches like "květiny Hluboká" match
+    ...[
+      'Hluboká nad Vltavou',
+      'Rudolfov',
+      'Adamov',
+      'Litvínovice',
+      'Srubec',
+      'Boršov nad Vltavou',
+      'Dobrá Voda u Českých Budějovic',
+      'Hrdějovice',
+      'Úsilné',
+      'Homole',
+      'Roudné',
+      'Hosín',
+      'Lišov',
+      'Zliv',
+      'Ledenice',
+      'Planá',
+      'Vrábče',
+      'Dubné',
+    ].map((name) => ({ '@type': 'City', name })),
   ],
   priceRange: '$$',
 };

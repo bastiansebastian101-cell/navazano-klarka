@@ -45,7 +45,10 @@ export function ImageGallery({
       >
         {images.map((url, i) => (
           <div key={url} className="snap-center shrink-0 w-full h-full relative">
-            <Image src={url} alt={`${alt} ${i + 1}`} fill className="object-cover" priority={i === 0} />
+            <Image
+              src={url}
+              alt={i === 0 ? `${alt} – kytice s rozvozem po Českých Budějovicích` : `${alt} – foto ${i + 1}`}
+              fill className="object-cover" priority={i === 0} />
           </div>
         ))}
       </div>
