@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/requireAdmin';
 import { SELLER } from '@/lib/seller';
-import { listCampaigns, listRecipients, sendTest, sendToAll, unsubscribedCount, type CampaignInput } from '@/lib/campaign';
+import { addContacts, listCampaigns, listRecipients, removeContact, sendTest, sendToAll, unsubscribedCount, type CampaignInput } from '@/lib/campaign';
 
 export const dynamic = 'force-dynamic';
 export const maxDuration = 60;
@@ -20,6 +20,28 @@ export async function POST(request: NextRequest) {
   if (origin && new URL(origin).host !== request.headers.get('host')) return NextResponse.json({ error: 'forbidden' }, { status: 403 });
 
   const body = await request.json().catch(() => ({}));
+
+  // add people by hand: text with one person per line, "Jméno, email" or just "email"
+  if (body.action === 'add') {
+    const text = typeof body.text === 'string' ? body.text.slice(0, 50000) : '';
+    const rows = text
+      .split(/\r?\n/)
+      .map((line: string) => line.trim())
+      .filter(Boolean)
+      .map((line: string) => {
+        const email = line.match(/[^\s,;<>]+@[^\s,;<>]+/)?.[0] ?? line;
+        const name = line.replace(email, '').replace(/[,;<>]/g, ' ').replace(/\s+/g, ' ').trim();
+        return { email, name };
+      });
+    if (!rows.length) return NextResponse.json({ error: 'missing' }, { status: 400 });
+    return NextResponse.json(await addContacts(rows));
+  }
+  if (body.action === 'remove') {
+    if (typeof body.email !== 'string') return NextResponse.json({ error: 'invalid' }, { status: 400 });
+    await removeContact(body.email);
+    return NextResponse.json({ ok: true });
+  }
+
   const str = (v: unknown, max: number) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
   const input: CampaignInput = {
     subject: str(body.subject, 150),

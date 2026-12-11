@@ -6,6 +6,7 @@ import { prisma } from './db';
 // Two small tables created on first use (no migrations in this project):
 //   EmailUnsubscribe — e-mails that clicked "odhlásit" and must never get these e-mails again
 //   EmailCampaign    — log of what was sent, when and to how many people
+//   EmailContact     — people the admin added by hand (not from an order)
 
 const FROM = 'Navázáno by Klára <objednavky@navazano.cz>';
 const BASE_URL = () => process.env.NEXT_PUBLIC_APP_URL || 'https://navazano.cz';
@@ -19,34 +20,66 @@ async function ensureTables() {
   await prisma.$executeRawUnsafe(
     `CREATE TABLE IF NOT EXISTS "EmailCampaign" ("id" SERIAL PRIMARY KEY, "subject" TEXT NOT NULL, "message" TEXT NOT NULL, "sentCount" INTEGER NOT NULL DEFAULT 0, "failedCount" INTEGER NOT NULL DEFAULT 0, "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`
   );
+  await prisma.$executeRawUnsafe(
+    `CREATE TABLE IF NOT EXISTS "EmailContact" ("email" TEXT PRIMARY KEY, "name" TEXT NOT NULL DEFAULT '', "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP)`
+  );
   ready = true;
 }
 
-export type Recipient = { email: string; name: string };
+export type Recipient = { email: string; name: string; manual?: boolean };
 
 const validEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
 
 /** Everyone who ordered (or asked for a custom bouquet) before, one row per e-mail, minus unsubscribed. */
 export async function listRecipients(): Promise<Recipient[]> {
   await ensureTables();
-  const [orders, requests, customers, unsub] = await Promise.all([
+  const [orders, requests, customers, unsub, manual] = await Promise.all([
     prisma.order.findMany({ select: { email: true, customerName: true, createdAt: true } }),
     prisma.customRequest.findMany({ select: { email: true, name: true, createdAt: true } }),
     prisma.customer.findMany({ select: { email: true, name: true, createdAt: true } }),
     prisma.$queryRaw<{ email: string }[]>`SELECT "email" FROM "EmailUnsubscribe"`,
+    prisma.$queryRaw<{ email: string; name: string; createdAt: Date }[]>`SELECT "email", "name", "createdAt" FROM "EmailContact"`,
   ]);
   const blocked = new Set(unsub.map((u) => u.email));
-  const latest = new Map<string, { name: string; at: number }>();
-  const add = (email: string, name: string, at: Date) => {
+  const latest = new Map<string, { name: string; at: number; manual: boolean }>();
+  const add = (email: string, name: string, at: Date, manual = false) => {
     const key = email.trim().toLowerCase();
     if (!validEmail(key) || blocked.has(key)) return;
     const prev = latest.get(key);
-    if (!prev || at.getTime() > prev.at) latest.set(key, { name: name.trim(), at: at.getTime() });
+    // a real customer record wins over a hand-added one (it can't be removed from the list by hand)
+    if (!prev || (prev.manual && !manual) || (prev.manual === manual && at.getTime() > prev.at)) {
+      latest.set(key, { name: name.trim() || prev?.name || '', at: at.getTime(), manual });
+    }
   };
+  manual.forEach((m) => add(m.email, m.name, m.createdAt, true));
   orders.forEach((o) => add(o.email, o.customerName, o.createdAt));
   requests.forEach((r) => add(r.email, r.name, r.createdAt));
   customers.forEach((c) => add(c.email, c.name, c.createdAt));
-  return Array.from(latest, ([email, v]) => ({ email, name: v.name })).sort((a, b) => a.email.localeCompare(b.email));
+  return Array.from(latest, ([email, v]) => ({ email, name: v.name, manual: v.manual })).sort((a, b) => a.email.localeCompare(b.email));
+}
+
+/** Add people by hand. Returns how many were added and which lines were not valid e-mails. */
+export async function addContacts(rows: { email: string; name: string }[]): Promise<{ added: number; invalid: string[] }> {
+  await ensureTables();
+  let added = 0;
+  const invalid: string[] = [];
+  for (const r of rows.slice(0, 500)) {
+    const email = r.email.trim().toLowerCase();
+    if (!validEmail(email)) {
+      invalid.push(r.email);
+      continue;
+    }
+    const name = r.name.trim().slice(0, 100);
+    await prisma.$executeRaw`INSERT INTO "EmailContact" ("email", "name") VALUES (${email}, ${name})
+      ON CONFLICT ("email") DO UPDATE SET "name" = CASE WHEN EXCLUDED."name" <> '' THEN EXCLUDED."name" ELSE "EmailContact"."name" END`;
+    added++;
+  }
+  return { added, invalid };
+}
+
+export async function removeContact(email: string) {
+  await ensureTables();
+  await prisma.$executeRaw`DELETE FROM "EmailContact" WHERE "email" = ${email.trim().toLowerCase()}`;
 }
 
 // ----- unsubscribe links (signed, so nobody can unsubscribe someone else by guessing) -----

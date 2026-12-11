@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 // "E-mail zákazníkům": write one message, send yourself a test, then send it to every past customer.
 // Every e-mail has an unsubscribe link; unsubscribed people are left out automatically.
 
-type Recipient = { email: string; name: string };
+type Recipient = { email: string; name: string; manual?: boolean };
 type Campaign = { id: number; subject: string; sentCount: number; failedCount: number; createdAt: string };
 
 const TEMPLATES = [
@@ -32,6 +32,9 @@ export default function AdminEmailsPage() {
   const [testTo, setTestTo] = useState('');
   const [loaded, setLoaded] = useState(false);
   const [showList, setShowList] = useState(false);
+  const [addText, setAddText] = useState('');
+  const [adding, setAdding] = useState(false);
+  const [addNotice, setAddNotice] = useState<{ ok: boolean; text: string } | null>(null);
 
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
@@ -95,6 +98,39 @@ export default function AdminEmailsPage() {
     } else setNotice({ ok: false, text: 'Odeslání se nepodařilo. Nic nebylo odesláno dvakrát – zkuste to znovu později.' });
   };
 
+  const addPeople = async () => {
+    setAdding(true);
+    setAddNotice(null);
+    const res = await fetch('/api/admin/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'add', text: addText }),
+    });
+    const data = await res.json().catch(() => ({}));
+    setAdding(false);
+    if (!res.ok) {
+      setAddNotice({ ok: false, text: 'Nepodařilo se přidat. Zkuste to znovu.' });
+      return;
+    }
+    const bad: string[] = data.invalid ?? [];
+    setAddNotice({
+      ok: bad.length === 0,
+      text: `✓ Přidáno: ${data.added}${bad.length ? ` · Neplatný e-mail: ${bad.join(', ')}` : ''}`,
+    });
+    setAddText(bad.join('\n'));
+    load();
+  };
+
+  const removePerson = async (email: string) => {
+    if (!window.confirm(`Odebrat ${email} ze seznamu?`)) return;
+    await fetch('/api/admin/emails', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: 'remove', email }),
+    });
+    load();
+  };
+
   const applyTemplate = (t: (typeof TEMPLATES)[number]) => {
     setSubject(t.subject);
     setMessage(t.message);
@@ -127,11 +163,43 @@ export default function AdminEmailsPage() {
                 {recipients.map((r) => (
                   <li key={r.email} className="flex justify-between gap-3 border-b border-ink-lighter/20 px-3 py-1.5 last:border-0">
                     <span className="text-ink">{r.name}</span>
-                    <span className="truncate text-ink-light">{r.email}</span>
+                    <span className="flex min-w-0 items-center gap-2">
+                      <span className="truncate text-ink-light">{r.email}</span>
+                      {r.manual && (
+                        <button onClick={() => removePerson(r.email)} className="shrink-0 text-xs text-red-600 hover:underline" aria-label={`Odebrat ${r.email}`}>
+                          ✕
+                        </button>
+                      )}
+                    </span>
                   </li>
                 ))}
               </ul>
             )}
+
+            <div className="mt-5 border-t border-ink-lighter/30 pt-4">
+              <p className="text-sm font-medium text-ink">➕ Přidat lidi do seznamu</p>
+              <p className="text-xs text-ink-light">
+                Jeden člověk na řádek: <code>Jana Nováková, jana@email.cz</code> nebo jen <code>jana@email.cz</code>. Přidávejte jen lidi, kteří s
+                e-maily od vás souhlasí.
+              </p>
+              <textarea
+                value={addText}
+                onChange={(e) => setAddText(e.target.value)}
+                rows={3}
+                className="mt-2 w-full rounded-xl border border-ink-lighter px-3 py-2 text-base outline-none focus:border-brand"
+                placeholder={'Jana Nováková, jana@email.cz\npetr@email.cz'}
+              />
+              {addNotice && (
+                <p className={`mt-2 rounded-xl px-3 py-2 text-sm ${addNotice.ok ? 'bg-sage-light text-ink' : 'bg-red-50 text-red-700'}`}>{addNotice.text}</p>
+              )}
+              <button
+                onClick={addPeople}
+                disabled={!addText.trim() || adding}
+                className="mt-2 rounded-full bg-brand px-5 py-2 text-sm font-semibold text-white disabled:opacity-50"
+              >
+                {adding ? 'Přidávám…' : 'Přidat'}
+              </button>
+            </div>
           </>
         )}
       </div>
