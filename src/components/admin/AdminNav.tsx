@@ -58,6 +58,12 @@ export function AdminNav() {
             {t.admin.customRequests}
           </Link>
           <Link
+            href="/admin/emaily"
+            className={`text-sm font-medium ${pathname.startsWith('/admin/emaily') ? 'text-brand' : 'text-ink hover:text-brand'}`}
+          >
+            📧 E-maily
+          </Link>
+          <Link
             href="/admin/recenze"
             className={`text-sm font-medium ${pathname.startsWith('/admin/recenze') ? 'text-brand' : 'text-ink hover:text-brand'}`}
           >
