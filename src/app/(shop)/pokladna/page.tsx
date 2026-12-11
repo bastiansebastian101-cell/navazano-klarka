@@ -6,7 +6,7 @@ import Link from 'next/link';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
 import { formatCzk } from '@/lib/format';
-import { DELIVERY_WINDOWS, earliestDeliveryDate, windowsForDate, type DeliveryWindow } from '@/lib/delivery';
+import { DELIVERY_WINDOWS, earliestDeliveryDate, type DeliveryWindow } from '@/lib/delivery';
 import type { ActivePromo } from '@/lib/promoBanner';
 import { readPartnerCode } from '@/components/shop/PartnerCodeCatcher';
 
@@ -41,11 +41,6 @@ export default function CheckoutPage() {
     setDeliveryDate((d) => (d < minDate ? minDate : d));
   }, [minDate]);
   const [deliveryWindow, setDeliveryWindow] = useState<DeliveryWindow>(DELIVERY_WINDOWS[0]);
-  // same-day delivery: only the afternoon window is offered for today
-  const allowedWindows = useMemo(() => windowsForDate(new Date(deliveryDate)), [deliveryDate]);
-  useEffect(() => {
-    if (!allowedWindows.includes(deliveryWindow)) setDeliveryWindow(allowedWindows[0]);
-  }, [allowedWindows, deliveryWindow]);
   const [paymentMethod, setPaymentMethod] = useState<'bank_transfer' | 'cash_on_delivery' | 'card'>('bank_transfer');
   // Card / Google Pay / Apple Pay is offered only when a payment gateway is configured.
   const [onlineEnabled, setOnlineEnabled] = useState(false);
@@ -309,8 +304,8 @@ export default function CheckoutPage() {
               onChange={(e) => setDeliveryWindow(e.target.value as DeliveryWindow)}
               className="w-full border border-ink-lighter/30 rounded-lg px-4 py-2.5"
             >
-              {allowedWindows.includes('9-12') && <option value="9-12">{t.checkout.windowMorning}</option>}
-              {allowedWindows.includes('12-15') && <option value="12-15">{t.checkout.windowAfternoon}</option>}
+              <option value="9-12">{t.checkout.windowMorning}</option>
+              <option value="12-15">{t.checkout.windowAfternoon}</option>
               <option value="15-18">{t.checkout.windowEvening}</option>
             </select>
           </div>

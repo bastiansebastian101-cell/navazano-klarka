@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { LegalPage, H2 } from '@/components/shop/LegalPage';
 import { SELLER, SELLER_ADDRESS } from '@/lib/seller';
-import { ORDER_CUTOFF_HOUR, SAME_DAY_CUTOFF_HOUR } from '@/lib/delivery';
+import { ORDER_CUTOFF_HOUR } from '@/lib/delivery';
 
 export const metadata: Metadata = {
   title: 'Obchodní podmínky — Navázáno by Klára',
@@ -83,8 +83,6 @@ export default function TermsPage() {
       <p>
         Zboží doručujeme osobně do <strong>Českých Budějovic a blízkého okolí (PSČ 370–373)</strong>, v den a časovém
         okně, které kupující zvolí v objednávce (9:00–12:00, 12:00–15:00 nebo 15:00–18:00). Objednávky přijaté do{' '}
-        {SAME_DAY_CUTOFF_HOUR}:00 (českého času) lze doručit ještě týž den v čase 15:00–18:00 (neplatí pro zboží na
-        předobjednávku). Objednávky přijaté do{' '}
         {ORDER_CUTOFF_HOUR}:00 (českého času) lze doručit nejdříve následující den, pozdější objednávky nejdříve za dva
         dny.
       </p>

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
-import { isDeliveryDateValid, isDeliveryWindowValid, windowsForDate } from '@/lib/delivery';
+import { isDeliveryDateValid, isDeliveryWindowValid } from '@/lib/delivery';
 import { findValidCoupon, calculateDiscount } from '@/lib/coupon';
 import { sendOrderEmails } from '@/lib/orderEmails';
 import { ONLINE_METHOD, isOnlinePaymentEnabled, createOnlinePayment } from '@/lib/payments';
@@ -68,10 +68,6 @@ export async function POST(request: NextRequest) {
     const deliveryDate = new Date(body.deliveryDate);
     if (Number.isNaN(deliveryDate.getTime()) || !isDeliveryDateValid(deliveryDate, new Date(), prepDays)) {
       return NextResponse.json({ error: 'invalid_delivery_date' }, { status: 400 });
-    }
-    // same-day orders can only take the afternoon window
-    if (!windowsForDate(deliveryDate).includes(body.deliveryWindow)) {
-      return NextResponse.json({ error: 'invalid_delivery_window' }, { status: 400 });
     }
 
     const orderItems: { productId: string; variantId: string | null; variantLabel: string | null; quantity: number; priceCzk: number }[] = [];

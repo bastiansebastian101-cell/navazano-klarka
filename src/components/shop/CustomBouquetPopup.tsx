@@ -21,7 +21,7 @@ type CustomBouquetPopupProps = {
 
 export function CustomBouquetPopup({ autoOpen = false, onAutoOpen, onOpen, onClose }: CustomBouquetPopupProps) {
   const { t } = useLanguage();
-  const minDate = useMemo(() => toDateInputValue(earliestDeliveryDate(new Date(), 1)), []);
+  const minDate = useMemo(() => toDateInputValue(earliestDeliveryDate()), []);
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');

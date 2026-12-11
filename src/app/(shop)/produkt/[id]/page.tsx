@@ -13,7 +13,7 @@ export async function generateMetadata({ params }: { params: { id: string } }): 
   });
   if (!product || !product.active) return {};
   const title = `${product.nameCs} | Rozvoz květin České Budějovice`;
-  const description = (product.descriptionCs || `${product.nameCs} s rozvozem zdarma po Českých Budějovicích a okolí — doručení ještě dnes při objednávce do 12:00.`).slice(0, 160);
+  const description = (product.descriptionCs || `${product.nameCs} s rozvozem zdarma po Českých Budějovicích a okolí — po domluvě doručení ještě dnes.`).slice(0, 160);
   const images = product.imageUrls[0] ? [{ url: product.imageUrls[0] }] : undefined;
   return {
     title,

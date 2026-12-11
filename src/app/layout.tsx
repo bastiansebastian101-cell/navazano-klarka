@@ -21,7 +21,7 @@ const playfair = Playfair_Display({
 });
 
 const TITLE = 'Rozvoz květin České Budějovice ZDARMA | Kytice růží | Navázáno by Klára';
-const DESCRIPTION = 'Rozvoz květin po Českých Budějovicích ZDARMA — kytice růží, kytice k narozeninám i k výročí, ručně vázané z čerstvých květin. Objednejte do 12:00 – doručení ještě dnes, do 15:00 – zítra.';
+const DESCRIPTION = 'Rozvoz květin po Českých Budějovicích ZDARMA — kytice růží, kytice k narozeninám i k výročí, ručně vázané z čerstvých květin. Online do 15:00 doručíme zítra, po domluvě i ještě dnes.';
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://navazano.cz'),
