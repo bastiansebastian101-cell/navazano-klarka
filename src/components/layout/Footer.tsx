@@ -23,9 +23,10 @@ export function Footer() {
   return (
     <footer className="border-t border-ink-lighter/20 bg-cream mt-24">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 grid gap-8 sm:grid-cols-2">
-        <div>
-          <h3 className="font-display text-xl text-ink">{t.contact.title}</h3>
-          <div className="mt-2">
+        <div id="kontakt" className="scroll-mt-24">
+          <p className="font-display text-2xl text-brand">{SELLER.shopName}</p>
+          <address className="mt-2 not-italic text-ink">{SELLER.city}</address>
+          <div className="mt-1">
             <ContactDetails />
           </div>
         </div>
@@ -33,7 +34,6 @@ export function Footer() {
           <h3 className="font-display text-xl">{t.contact.hoursTitle}</h3>
           <p className="mt-3 font-semibold">{t.contact.hours}</p>
           <p className="mt-1 text-sm text-ink-light">{t.contact.online}</p>
-          <address className="mt-4 not-italic">{SELLER.shopName}, {SELLER.city}</address>
         </div>
       </div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 text-center sm:text-left">
@@ -45,7 +45,6 @@ export function Footer() {
         </p>
       </div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
-        <span className="font-display text-lg text-brand">Navázáno by Klára</span>
         <div className="flex items-center gap-4">
           <a
             href="https://www.facebook.com/share/19MtZK7uGb/"

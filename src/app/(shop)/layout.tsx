@@ -1,4 +1,3 @@
-import { ContactBar } from '@/components/layout/ContactLinks';
 import { Header } from '@/components/layout/Header';
 import { Footer } from '@/components/layout/Footer';
 import { Popups } from '@/components/shop/Popups';
@@ -12,7 +11,6 @@ export default function ShopLayout({ children }: { children: React.ReactNode }) 
     <div className="flex min-h-screen flex-col">
       <PromoBar />
       <DeliveryCountdownBar />
-      <ContactBar />
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />

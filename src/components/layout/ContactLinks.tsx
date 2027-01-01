@@ -31,34 +31,7 @@ function WhatsAppIcon() {
   );
 }
 
-/** Slim bar above the header. It scrolls away, so it takes no space from the sticky header. */
-export function ContactBar() {
-  const { t } = useLanguage();
-  const link = 'inline-flex h-11 md:h-9 items-center gap-1.5 whitespace-nowrap font-medium text-ink hover:text-brand-dark transition-colors';
-
-  return (
-    <div className="border-b border-ink-lighter/20 bg-white text-[13px] md:text-sm">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between md:justify-start gap-2 md:gap-6">
-        <a href={PHONE_HREF} className={link}>
-          <PhoneIcon />
-          {SELLER.phone}
-        </a>
-        <a href={EMAIL_HREF} aria-label={`E-mail: ${SELLER.email}`} className={link}>
-          <MailIcon />
-          <span className="md:hidden">E-mail</span>
-          <span className="hidden md:inline">{SELLER.email}</span>
-        </a>
-        <a href={WHATSAPP_HREF} target="_blank" rel="noopener noreferrer" className={link}>
-          <WhatsAppIcon />
-          WhatsApp
-        </a>
-        <span className="hidden lg:inline ml-auto text-ink-light">{t.contact.hours}</span>
-      </div>
-    </div>
-  );
-}
-
-/** Full contact block: footer and mobile menu. */
+/** Phone, e-mail and WhatsApp links for the footer. */
 export function ContactDetails() {
   const { t } = useLanguage();
   const link = 'inline-flex min-h-[44px] items-center gap-2 font-semibold text-ink hover:text-brand-dark transition-colors';
