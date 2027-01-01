@@ -46,7 +46,7 @@ export function Header() {
 
         <Link href="/" className="flex-shrink-0 min-w-0 truncate">
           <span className="font-display text-xl sm:text-2xl tracking-tight text-brand">Navázáno</span>
-          <span className="font-display text-xl sm:text-2xl tracking-tight text-ink"> by Klára</span>
+          <span className="font-display text-xl sm:text-2xl tracking-tight text-ink max-[359px]:hidden"> by Klára</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-6 mx-auto">
@@ -57,7 +57,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
-          <LanguageSwitcher />
+          {/* On phones the language switch is in the menu, so the cart button fits. */}
+          <div className="hidden sm:block">
+            <LanguageSwitcher />
+          </div>
           <Link href="/ucet" className="hidden md:inline text-sm font-medium text-ink hover:text-brand transition-colors">
             {t.nav.account}
           </Link>
@@ -90,6 +93,9 @@ export function Header() {
           {navLink('/kancelare', t.nav.officeSubscriptions, () => setMenuOpen(false))}
           {navLink('/o-nas', t.nav.about, () => setMenuOpen(false))}
           {navLink('/ucet', t.nav.account, () => setMenuOpen(false))}
+          <div className="sm:hidden self-start">
+            <LanguageSwitcher />
+          </div>
           <div className="border-t border-ink-lighter/20 pt-3">
             <ContactDetails />
           </div>
