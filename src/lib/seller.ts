@@ -16,6 +16,11 @@ export const SELLER = {
   phone: '+420 728 415 630',
 } as const;
 
+// Tap-to-call / e-mail / WhatsApp links built from the details above.
+export const PHONE_HREF = `tel:${SELLER.phone.replace(/\s/g, '')}`;
+export const EMAIL_HREF = `mailto:${SELLER.email}`;
+export const WHATSAPP_HREF = `https://wa.me/${SELLER.phone.replace(/\D/g, '')}`;
+
 export const SELLER_ADDRESS = `${SELLER.street}, ${SELLER.zip} ${SELLER.city}`;
 
 /** True while any required detail is still a placeholder — used by a guard test before deploy. */

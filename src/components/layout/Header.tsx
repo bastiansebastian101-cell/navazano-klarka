@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/contexts/LanguageContext';
 import { useCart } from '@/contexts/CartContext';
+import { ContactDetails } from '@/components/layout/ContactLinks';
 import { LanguageSwitcher } from '@/components/ui/LanguageSwitcher';
 
 export function Header() {
@@ -89,6 +90,9 @@ export function Header() {
           {navLink('/kancelare', t.nav.officeSubscriptions, () => setMenuOpen(false))}
           {navLink('/o-nas', t.nav.about, () => setMenuOpen(false))}
           {navLink('/ucet', t.nav.account, () => setMenuOpen(false))}
+          <div className="border-t border-ink-lighter/20 pt-3">
+            <ContactDetails />
+          </div>
         </nav>
       )}
     </header>

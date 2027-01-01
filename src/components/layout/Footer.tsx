@@ -1,6 +1,8 @@
 'use client';
 
+import { ContactDetails } from '@/components/layout/ContactLinks';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { SELLER } from '@/lib/seller';
 
 // Delivery areas — shown in the footer so customers (and search engines) see where we deliver.
 const CITY_DISTRICTS = ['Suché Vrbné', 'Čtyři Dvory', 'Máj', 'Vltava', 'Rožnov', 'Nemanice', 'Mladé'];
@@ -20,6 +22,20 @@ export function Footer() {
 
   return (
     <footer className="border-t border-ink-lighter/20 bg-cream mt-24">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 grid gap-8 sm:grid-cols-2">
+        <div>
+          <h3 className="font-display text-xl text-ink">{t.contact.title}</h3>
+          <div className="mt-2">
+            <ContactDetails />
+          </div>
+        </div>
+        <div className="text-ink">
+          <h3 className="font-display text-xl">{t.contact.hoursTitle}</h3>
+          <p className="mt-3 font-semibold">{t.contact.hours}</p>
+          <p className="mt-1 text-sm text-ink-light">{t.contact.online}</p>
+          <address className="mt-4 not-italic">{SELLER.shopName}, {SELLER.city}</address>
+        </div>
+      </div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 text-center sm:text-left">
         <h3 className="font-display text-base text-ink">{t.footer.areasTitle}</h3>
         <p className="mt-1 text-sm text-ink-light">{t.footer.areasText}</p>

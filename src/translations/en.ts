@@ -311,6 +311,13 @@ export const en: Translations = {
     markContacted: 'Mark as contacted',
     contactedLabel: 'Contacted',
   },
+  contact: {
+    title: 'Contact',
+    whatsapp: 'Message on WhatsApp',
+    hours: 'Delivery every day 9:00–18:00',
+    hoursTitle: 'When we deliver',
+    online: 'You can order online at any time.',
+  },
   footer: {
     rights: 'All rights reserved.',
     areasTitle: 'Where we deliver',

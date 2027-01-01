@@ -309,6 +309,14 @@ export const cs = {
     markContacted: 'Označit jako kontaktováno',
     contactedLabel: 'Kontaktováno',
   },
+  // Hours = delivery windows offered at checkout (src/lib/delivery.ts). Change both together.
+  contact: {
+    title: 'Kontakt',
+    whatsapp: 'Napsat na WhatsApp',
+    hours: 'Rozvoz každý den 9:00–18:00',
+    hoursTitle: 'Kdy rozvážíme',
+    online: 'Online objednávky přijímáme nonstop.',
+  },
   footer: {
     rights: 'Všechna práva vyhrazena.',
     areasTitle: 'Kam doručujeme',
